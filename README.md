@@ -18,7 +18,9 @@
 
 ## 可选 DIY 卡牌
 
-在游戏的**设置 → 常规**中打开「是否启用部分 DIY 卡牌」，重启后即可将 12 张 DIY 主卡加入愚者牌池。开关默认关闭。衍生牌「胡乱射击」由「哇 拉弓」生成。
+在游戏主菜单打开**模组配置 → 愚者平衡回退 → 扩展内容**，开启「是否启用部分 DIY 卡牌」，重启后即可将 12 张 DIY 主卡加入愚者牌池。开关默认关闭。衍生牌「胡乱射击」由「哇 拉弓」生成。
+
+Mods 配置页由 RitsuLib 提供。没有加载 RitsuLib 时，可在**设置 → 常规**使用同一开关。[RitsuLib 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295)
 
 - 「振弦」是 1 费稀有能力。每次可用箭矢的数量变化时抽 1 张牌，升级后抽 2 张。
 - DIY「哇啾叽」和原来的同名牌各有自己的 ID。
@@ -28,7 +30,7 @@ DIY 卡牌设计和插画沿用原作者提供的版本。[原作者贴吧帖](h
 
 ## 安装
 
-下载 ZIP，解压后将整个 **FoolRollback** 文件夹放进游戏根目录的 **mods**，再启用模组。手动版和工坊版只启用一份。[GitHub 版本下载](https://github.com/FurinaLiF/FoolRollback/releases/tag/v1.3.0) · [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3847287899)
+创意工坊版请一并订阅「必需物品」里的 RitsuLib。手动版请解压 ZIP，把整个 **FoolRollback** 文件夹放进游戏根目录的 **mods**，再启用模组。手动版和工坊版只启用一份。[GitHub 版本下载](https://github.com/FurinaLiF/FoolRollback/releases/tag/v1.3.1) · [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3847287899)
 
 ## 从源码构建
 
@@ -36,7 +38,7 @@ DIY 卡牌设计和插画沿用原作者提供的版本。[原作者贴吧帖](h
 
     dotnet build -c Release -p:GameDataDir="你的游戏数据目录"
 
-将编译出的 FoolRollback.dll 与 FoolRollback.json 放在同一个模组文件夹中。v1.3.0 已针对 v0.114.0 的程序集通过离线数值、升级、补丁挂载和本地化检查。游戏内战斗、联机和后续游戏版本的兼容性尚未验证。
+将编译出的 FoolRollback.dll 与 FoolRollback.json 放在同一个模组文件夹中。v1.3.1 已通过离线校验，并在 v0.114.0 和 RitsuLib 0.6.17 下验证开关显示。游戏内战斗、联机和后续游戏版本的兼容性尚未验证。
 
 Selective Fool rollback plus custom balance changes for **Slay the Spire 2 v0.114.0 public beta**. Card descriptions are available in Simplified Chinese and English.
 
