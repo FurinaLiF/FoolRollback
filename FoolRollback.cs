@@ -46,6 +46,10 @@ public static partial class FoolRollbackMod {
         PatchProperties(harmony);
         PatchCombat(harmony);
         PatchLocalization(harmony);
+        DiyOptions.Patch(harmony);
+        DiyArt.Patch(harmony);
+        DiyMechanics.Patch(harmony);
+        DiyVibratingStringPower.Patch(harmony);
         var assembly = typeof(CardModel).Assembly;
         foreach (var entry in Rules) {
             var type = assembly.GetType("MegaCrit.Sts2.Core.Models.Cards." + entry.Key, true)!;

@@ -52,6 +52,8 @@ public static partial class FoolRollbackMod
 
     public static string? GetLegacyText(string table, string key, string locale)
     {
+        if (table == "cards" && DiyCardText.Get(key, locale) is { } diyCardText) return diyCardText;
+        if (table == "powers" && DiyPowerText.Get(key, locale) is { } diyPowerText) return diyPowerText;
         var entries = table == "cards" ? CardText : table == "powers" ? PowerText : null;
         if (entries == null || !entries.TryGetValue(key, out var text)) return null;
         return locale == "zhs" ? text.Chinese : text.English;

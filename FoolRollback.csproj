@@ -7,6 +7,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="*.cs" />
+    <EmbeddedResource Include="Assets/*.jpg" LogicalName="FoolRollback.DiyArt.%(Filename)%(Extension)" />
     <Reference Include="sts2" HintPath="$(GameDataDir)/sts2.dll" Private="false" />
     <Reference Include="0Harmony" HintPath="$(GameDataDir)/0Harmony.dll" Private="false" />
     <Reference Include="GodotSharp" HintPath="$(GameDataDir)/GodotSharp.dll" Private="false" />
