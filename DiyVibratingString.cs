@@ -20,5 +20,5 @@ public sealed class DiyVibratingString : DiyFoolCard
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play) =>
         await PowerCmd.Apply<DiyVibratingStringPower>(context, Owner.Creature, DynamicVars.Cards.BaseValue, Owner.Creature, this);
 
-    protected override void OnUpgrade() => DynamicVars.Cards.UpgradeValueBy(1);
+    protected override void OnUpgrade() => AddKeyword(CardKeyword.Innate);
 }

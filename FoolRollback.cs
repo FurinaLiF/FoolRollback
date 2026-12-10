@@ -14,7 +14,6 @@ public static partial class FoolRollbackMod {
     // name -> (dynamic variable, old base, extra adjustment after current upgrade)
     private static readonly Dictionary<string, (string key, decimal value, decimal upgrade)[]> Rules = new() {
         ["TwinShot"] = new[] { ("Damage",3m,-3m), ("HitCount",3m,1m) },
-        ["BlossomShot"] = new[] { ("Damage",9m,-1m) },
         ["WahKi"] = new[] { ("Damage",2m,1m) },
         ["HeavyShot"] = new[] { ("Damage",16m,3m) },
         ["Quietus"] = new[] { ("QuietusPower",3m,0m) },

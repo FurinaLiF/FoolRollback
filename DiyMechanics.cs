@@ -116,7 +116,7 @@ internal static class DiyMechanics
         if (!PreludeCards.TryGetValue(__instance, out _))
             return true;
 
-        var title = LocManager.Instance?.Language == "zhs" ? "哇哇啾啾" : "Wah Wah Cho Cho";
+        var title = LocManager.Instance?.Language is "zhs" or "zht" ? "啾啾叽叽" : "Cho Cho Ki Ki";
         var level = __instance.CurrentUpgradeLevel;
         __result = level == 0 ? title : __instance.MaxUpgradeLevel > 1 ? $"{title}+{level}" : title + "+";
         return false;
@@ -127,7 +127,7 @@ internal static class DiyMechanics
         if (PreludeCards.TryGetValue(__instance, out _))
         {
             __result = __result.Where(tag => tag is not (CardTag.Ki or CardTag.Wah or CardTag.Cho))
-                .Concat(new[] { CardTag.Wah, CardTag.Cho });
+                .Concat(new[] { CardTag.Cho, CardTag.Ki });
         }
     }
 

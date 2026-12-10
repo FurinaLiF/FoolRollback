@@ -27,7 +27,8 @@ public static class DiyOptions
     {
         typeof(DiyDrawbow), typeof(DiyTaunt), typeof(DiyHeartwall), typeof(DiyDiviningStrike),
         typeof(DiyRiver), typeof(DiyWahChoKi), typeof(DiyChant), typeof(DiyBorrowedArrow),
-        typeof(DiyPrelude), typeof(DiyBittersweet), typeof(DiyForesee), typeof(DiyVibratingString)
+        typeof(DiyPrelude), typeof(DiyBittersweet), typeof(DiyForesee), typeof(DiyVibratingString),
+        typeof(DiyFallingBlossomVolley), typeof(DiyBadJoke)
     };
 
     public static bool EnabledAtStartup { get; private set; }

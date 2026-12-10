@@ -157,19 +157,18 @@ public static partial class FoolRollbackMod
                 break;
             case BlossomShot:
                 var target = play.Target ?? throw new InvalidOperationException("Blossom Shot requires an enemy target.");
-                if (target.IsDead || !ArrowCmd.PlayerHasAnyArrows(owner)) break;
-                int hitCount = 1;
-                foreach (var sadness in PileType.Hand.GetPile(owner).Cards.OfType<Sadness>().ToArray())
+                if (target.IsDead) break;
+                await ArrowCmd.ShootArrowAtTarget(target, owner, context, card, async () =>
                 {
-                    if (sadness.Pile?.Type == PileType.Hand && (await CardCmd.Exhaust(context, sadness))?.success == true)
-                        hitCount++;
-                }
-                if (target.IsDead || CombatManager.Instance.IsOverOrEnding) break;
-                var attack = DamageCmd.Attack(card.DynamicVars.Damage.BaseValue).WithHitCount(hitCount).OnlyPlayAnimOnce()
-                    .FromArrow().FromCard(card, play).Targeting(target)
-                    .WithAttackerAnim(Fool.GetShootBowAnimIfApplicable(owner.Character), Fool.GetShootBowDelayIfApplicable(owner.Character))
-                    .WithAttackerFx(null, "event:/sfx/characters/fool/fool_shot").WithHitFx("vfx/vfx_attack_slash");
-                await ArrowCmd.ShootArrowAtTarget(target, owner, attack, context);
+                    var attack = await DamageCmd.Attack(card.DynamicVars.Damage.BaseValue)
+                        .FromCard(card, play).FromArrow().Targeting(target)
+                        .WithAttackerAnim(Fool.GetShootBowAnimIfApplicable(owner.Character), Fool.GetShootBowDelayIfApplicable(owner.Character))
+                        .WithAttackerFx(null, "event:/sfx/characters/fool/fool_shot").WithHitFx("vfx/vfx_attack_slash")
+                        .Execute(context);
+                    // Use the vanilla Stretch amount, including Block absorption and overkill.
+                    int amount = attack.Results.SelectMany(results => results).Sum(result => result.TotalDamage + result.OverkillDamage);
+                    await CreatureCmd.GainBlock(creature, amount, ValueProp.Unpowered, cardPlay: null);
+                });
                 break;
             case WahKi:
                 await MelodyCmd.PlayMelodyVfx(creature, CardTag.Wah);
@@ -222,7 +221,7 @@ public static partial class FoolRollbackMod
     private static void BlossomHoverTips(BlossomShot __instance, ref IEnumerable<IHoverTip> __result)
     {
         var owner = __instance.IsMutable && __instance.Pile?.IsCombatPile == true ? __instance.Owner : null;
-        __result = new[] { HoverTipFactory.ForArrow(owner), HoverTipFactory.FromCard<Sadness>() };
+        __result = new[] { HoverTipFactory.ForArrow(owner), HoverTipFactory.Static(StaticHoverTip.Block) };
     }
 
     private static bool SkipTuneUpgrade(ref Task __result)

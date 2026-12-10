@@ -201,7 +201,7 @@ public sealed class DiyWahChoKi : DiyFoolCard
     };
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
     {
-        new PowerVar<StretchPower>(9), new PowerVar<AimPower>(9), new CardsVar(1)
+        new PowerVar<StretchPower>(7), new PowerVar<AimPower>(7), new CardsVar(1)
     };
 
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
@@ -229,12 +229,9 @@ public sealed class DiyChant : DiyFoolCard
     public override int ArtNumber => 8;
     public override IEnumerable<CardKeyword> CanonicalKeywords => new[] { CardKeyword.Exhaust };
     protected override IEnumerable<IHoverTip> ExtraHoverTips => new[] { HoverTipFactory.Static(StaticHoverTip.Tarot) };
-    protected override bool ShouldGlowGoldInternal => MelodyCmd.MelodiesThisTurn(Owner) == 3;
 
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
-        if (MelodyCmd.MelodiesThisTurn(Owner) != 3) return;
-
         var combat = CombatState!;
         var available = TarotCards.All.Where(card => card.IsAllowedInRun(Owner.RunState)).ToList();
         var choices = new List<CardModel>(3);
@@ -246,13 +243,12 @@ public sealed class DiyChant : DiyFoolCard
         }
         if (choices.Count == 0) return;
 
-        CardModel? chosen = null;
         try
         {
             var prefs = new CardSelectorPrefs(new LocString("cards", Id.Entry + ".selectionPrompt"), 1);
-            chosen = (await CardSelectCmd.FromSimpleGrid(context, choices, Owner, prefs)).FirstOrDefault();
+            var chosen = (await CardSelectCmd.FromSimpleGrid(context, choices, Owner, prefs)).FirstOrDefault();
             if (chosen != null)
-                await CardPileCmd.AddGeneratedCardToCombat(chosen, PileType.Hand, Owner);
+                await CardPileCmd.AddGeneratedCardToCombat(chosen, PileType.Draw, Owner, CardPilePosition.Random);
         }
         finally
         {
@@ -262,7 +258,7 @@ public sealed class DiyChant : DiyFoolCard
         }
     }
 
-    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+    protected override void OnUpgrade() => RemoveKeyword(CardKeyword.Exhaust);
 }
 
 public sealed class DiyBorrowedArrow : DiyFoolCard
@@ -270,7 +266,7 @@ public sealed class DiyBorrowedArrow : DiyFoolCard
     public DiyBorrowedArrow() : base(1, CardType.Skill, CardRarity.Common, TargetType.Self) { }
     public override int ArtNumber => 9;
     protected override IEnumerable<IHoverTip> ExtraHoverTips => new[] { ArrowHoverTip, HoverTipFactory.FromPower<AimPower>() };
-    protected override IEnumerable<DynamicVar> CanonicalVars => new[] { new PowerVar<AimPower>(8) };
+    protected override IEnumerable<DynamicVar> CanonicalVars => new[] { new PowerVar<AimPower>(7) };
 
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
@@ -279,7 +275,7 @@ public sealed class DiyBorrowedArrow : DiyFoolCard
         await DiyMechanics.GainTemporaryArrow(context, this);
     }
 
-    protected override void OnUpgrade() => DynamicVars["AimPower"].UpgradeValueBy(4);
+    protected override void OnUpgrade() => DynamicVars["AimPower"].UpgradeValueBy(2);
 }
 
 public sealed class DiyPrelude : DiyFoolCard
@@ -298,10 +294,10 @@ public sealed class DiyPrelude : DiyFoolCard
         var prefs = new CardSelectorPrefs(new LocString("cards", Id.Entry + ".selectionPrompt"), 1);
         var chosen = (await CardSelectCmd.FromHand(context, Owner, prefs,
             card => card.Type is CardType.Attack or CardType.Skill, this)).FirstOrDefault();
-        if (chosen != null) DiyMechanics.MarkPrelude(chosen);
+        if (chosen == null) return;
+        if (IsUpgraded && chosen.IsUpgradable) CardCmd.Upgrade(chosen);
+        DiyMechanics.MarkPrelude(chosen);
     }
-
-    protected override void OnUpgrade() => DynamicVars.Cards.UpgradeValueBy(1);
 }
 
 public sealed class DiyBittersweet : DiyFoolCard
@@ -336,7 +332,7 @@ public sealed class DiyForesee : DiyFoolCard
     public override int ArtNumber => 12;
     public override bool GainsBlock => true;
     protected override IEnumerable<IHoverTip> ExtraHoverTips => new[] { HoverTipFactory.FromCard<Sadness>() };
-    protected override IEnumerable<DynamicVar> CanonicalVars => new[] { new BlockVar(6, ValueProp.Move) };
+    protected override IEnumerable<DynamicVar> CanonicalVars => new[] { new BlockVar(4, ValueProp.Move) };
 
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
@@ -346,5 +342,5 @@ public sealed class DiyForesee : DiyFoolCard
         await PowerCmd.Apply<DiyForeseePower>(context, creature, 1, creature, this);
     }
 
-    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(2);
 }

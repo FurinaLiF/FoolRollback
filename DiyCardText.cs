@@ -38,17 +38,17 @@ internal static class DiyCardText
             "获得{StretchPower:diff()}点[gold]拉伸[/gold]。\n获得{AimPower:diff()}点[gold]瞄准[/gold]。\n下回合抽{Cards:diff()}张牌。"),
         [Key<DiyChant>("title")] = ("Chant", "传颂"),
         [Key<DiyChant>("description")] = (
-            "If you have all three [gold]Melodies[/gold], choose 1 of 3 random [gold]Tarot[/gold] cards to add to your [gold]Hand[/gold].",
-            "如果你拥有所有[gold]旋律[/gold]，从3张随机的[gold]塔罗牌[/gold]中选择1张加入你的[gold]手牌[/gold]。"),
-        [Key<DiyChant>("selectionPrompt")] = ("Choose a Tarot to add to your hand.", "选择一张塔罗牌加入你的手牌。"),
+            "Choose 1 of 3 random [gold]Tarot[/gold] cards and shuffle it into your [gold]Draw Pile[/gold].",
+            "从3张随机的[gold]塔罗牌[/gold]中选择1张洗入你的[gold]抽牌堆[/gold]。"),
+        [Key<DiyChant>("selectionPrompt")] = ("Choose a Tarot to shuffle into your draw pile.", "选择一张塔罗牌洗入你的抽牌堆。"),
         [Key<DiyBorrowedArrow>("title")] = ("Borrowed Arrow", "借箭"),
         [Key<DiyBorrowedArrow>("description")] = (
             "Gain {AimPower:diff()} [gold]Aim[/gold]. Gain an extra [gold]Arrow[/gold] this turn.",
             "获得{AimPower:diff()}点[gold]瞄准[/gold]。在本回合获得一支额外[gold]箭矢[/gold]。"),
         [Key<DiyPrelude>("title")] = ("Ki Prelude", "叽 前奏"),
         [Key<DiyPrelude>("description")] = (
-            "Draw {Cards:diff()}. Choose an Attack or Skill in your [gold]Hand[/gold]. It becomes [gold]Wah Wah Cho Cho[/gold] for this combat.",
-            "抽{Cards:diff()}张牌。选择手牌中的一张攻击牌或技能牌，在本场战斗中使其名称变为[gold]哇哇啾啾[/gold]。"),
+            "Draw {Cards:diff()}. Choose an Attack or Skill in your [gold]Hand[/gold]. It becomes [gold]Cho Cho Ki Ki[/gold]{IfUpgraded:show: and is upgraded|} for this combat.",
+            "抽{Cards:diff()}张牌。选择手牌中的一张攻击牌或技能牌，在本场战斗中将其更名为[gold]啾啾叽叽[/gold]{IfUpgraded:show:，并升级这张牌|}。"),
         [Key<DiyPrelude>("selectionPrompt")] = ("Choose an Attack or Skill to rename for this combat.", "选择一张攻击牌或技能牌，在本场战斗中改变其名称。"),
         [Key<DiyBittersweet>("title")] = ("Bittersweet", "悲喜交加"),
         [Key<DiyBittersweet>("description")] = (
@@ -61,7 +61,15 @@ internal static class DiyCardText
         [Key<DiyVibratingString>("title")] = ("Vibrating String", "振弦"),
         [Key<DiyVibratingString>("description")] = (
             "Whenever the number of [gold]Arrows[/gold] you have available changes, draw {Cards:diff()} {Cards:plural:card|cards}.",
-            "每当你的可用[gold]箭矢[/gold]数量发生变化时，抽{Cards:diff()}张牌。")
+            "每当你的可用[gold]箭矢[/gold]数量发生变化时，抽{Cards:diff()}张牌。"),
+        [Key<DiyFallingBlossomVolley>("title")] = ("Falling Blossom Volley", "落花齐射"),
+        [Key<DiyFallingBlossomVolley>("description")] = (
+            "[gold]Shoot[/gold] an Arrow to deal {Damage:diff()} damage. Exhaust every [gold]Sadness[/gold] in your hand to add one hit per Sadness exhausted.",
+            "[gold]发射[/gold]一支[gold]箭矢[/gold]造成{Damage:diff()}点伤害。消耗手牌中的所有[gold]悲伤[/gold]，每如此消耗一张，额外造成一次伤害。"),
+        [Key<DiyBadJoke>("title")] = ("Bad Joke", "烂梗"),
+        [Key<DiyBadJoke>("description")] = (
+            "Deal {Damage:diff()} damage.\nAt the start of your turn, swap this card with a random [gold]Sadness[/gold] in your [gold]Hand[/gold], wherever this card is.",
+            "造成{Damage:diff()}点伤害。\n你的回合开始时，与手牌中的1张随机[gold]悲伤[/gold]交换（无论何处）。")
     };
 
     private static string Key<T>(string suffix) where T : CardModel => ModelDb.GetEntry(typeof(T)) + "." + suffix;
