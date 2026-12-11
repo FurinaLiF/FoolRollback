@@ -13,7 +13,6 @@ namespace FoolRollback;
 public static partial class FoolRollbackMod {
     // name -> (dynamic variable, old base, extra adjustment after current upgrade)
     private static readonly Dictionary<string, (string key, decimal value, decimal upgrade)[]> Rules = new() {
-        ["TwinShot"] = new[] { ("Damage",3m,-3m), ("HitCount",3m,1m) },
         ["WahKi"] = new[] { ("Damage",2m,1m) },
         ["HeavyShot"] = new[] { ("Damage",16m,3m) },
         ["Quietus"] = new[] { ("QuietusPower",3m,0m) },
@@ -32,7 +31,6 @@ public static partial class FoolRollbackMod {
         ["SelfDeprecate"] = new[] { ("Joy",2m,0m) },
         ["KiRest"] = new[] { ("Energy",5m,0m) },
         ["Jest"] = new[] { ("Block",14m,0m) },
-        ["ChoChorus"] = new[] { ("Block",12m,-1m) },
         ["TheEmperor"] = new[] { ("Energy",7m,1m) },
         ["TheTower"] = new[] { ("ExtraDamage",2m,0m) },
         ["Temperance"] = new[] { ("Block",30m,0m) },

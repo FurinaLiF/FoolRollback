@@ -19,7 +19,7 @@ public static partial class FoolRollbackMod
 
     private static readonly Dictionary<Type, CardRarity> Rarities = new()
     {
-        [typeof(TwinShot)] = CardRarity.Uncommon, [typeof(HeavyShot)] = CardRarity.Common,
+        [typeof(HeavyShot)] = CardRarity.Common,
         [typeof(Motif)] = CardRarity.Uncommon, [typeof(ExplosiveArrows)] = CardRarity.Rare,
         [typeof(Archery)] = CardRarity.Uncommon
     };
@@ -40,7 +40,7 @@ public static partial class FoolRollbackMod
         Patch(harmony, typeof(CardModel), "get_GainsBlock", postfix: nameof(CustomGainsBlock));
         Patch(harmony, typeof(CardModel), "get_CanonicalKeywords", postfix: nameof(OldKeywords));
         Patch(harmony, typeof(MythicForm), "get_CanonicalKeywords", postfix: nameof(OldKeywords));
-        foreach (var type in new[] { typeof(Tune), typeof(MelodicShot), typeof(Simpleton), typeof(ChoChorus), typeof(MythicForm), typeof(Quietus), typeof(AllIsWell) })
+        foreach (var type in new[] { typeof(Tune), typeof(MelodicShot), typeof(Simpleton), typeof(MythicForm), typeof(Quietus), typeof(AllIsWell) })
             Patch(harmony, type, "OnUpgrade", prefix: nameof(OldUpgrade));
         Patch(harmony, typeof(Lullaby), "OnUpgrade", postfix: nameof(AddInnate));
     }
@@ -67,7 +67,7 @@ public static partial class FoolRollbackMod
 
     private static void OldKeywords(CardModel __instance, ref IEnumerable<CardKeyword> __result)
     {
-        if (__instance is ChoChorus or AllIsWell) __result = new[] { CardKeyword.Exhaust };
+        if (__instance is AllIsWell) __result = new[] { CardKeyword.Exhaust };
         else if (__instance is HeavyShot) __result = new[] { CardKeyword.Retain };
         else if (__instance is MythicForm) __result = Array.Empty<CardKeyword>();
     }
@@ -82,9 +82,6 @@ public static partial class FoolRollbackMod
             case AllIsWell:
                 __instance.RemoveKeyword(CardKeyword.Exhaust);
                 break;
-            case ChoChorus:
-                __instance.EnergyCost.UpgradeBy(-1);
-                return true;
             case Tune or Simpleton:
                 __instance.EnergyCost.UpgradeBy(-1);
                 break;

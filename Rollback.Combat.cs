@@ -35,7 +35,7 @@ public static partial class FoolRollbackMod
     private static readonly ConditionalWeakTable<MythicFormPower, PowerState> UpgradedTarot = new();
     private static readonly Type[] PlayReplacements =
     {
-        typeof(Growth), typeof(ArrowStab), typeof(ChoChorus), typeof(Tune), typeof(Recall),
+        typeof(Growth), typeof(ArrowStab), typeof(Tune), typeof(Recall),
         typeof(BlossomShot), typeof(WahKi), typeof(MythicForm), typeof(TheHierophant), typeof(TheSun), typeof(AllIsWell)
     };
 
@@ -49,7 +49,7 @@ public static partial class FoolRollbackMod
         Patch(harmony, typeof(Growth), "get_GainsBlock", postfix: nameof(NoBlock));
         Patch(harmony, typeof(BlossomShot), "get_ExtraHoverTips", postfix: nameof(BlossomHoverTips));
         Patch(harmony, typeof(TunePower), nameof(TunePower.AfterCardPlayed), prefix: nameof(SkipTuneUpgrade));
-        Patch(harmony, typeof(AbstractModel), nameof(AbstractModel.AfterSideTurnEnd), postfix: nameof(ChargeTune));
+        Patch(harmony, typeof(AbstractModel), nameof(AbstractModel.AfterSideTurnEnd), postfix: nameof(FinishFoolTurn));
         Patch(harmony, typeof(AbstractModel), nameof(AbstractModel.BeforeCardPlayed), postfix: nameof(SpendTune));
         Patch(harmony, typeof(AbstractModel), nameof(AbstractModel.TryModifyEnergyCostInCombatLate), postfix: nameof(TuneCost));
         Patch(harmony, typeof(MythicFormPower), nameof(MythicFormPower.BeforeHandDraw), prefix: nameof(MythicDraw));
@@ -58,7 +58,6 @@ public static partial class FoolRollbackMod
             args: new[] { typeof(Creature), typeof(ArrowSlot), typeof(AttackCommand), typeof(PlayerChoiceContext) });
         Patch(harmony, typeof(ArrowCmd), "ImpaleTarget", prefix: nameof(QuietusArrowCallback),
             args: new[] { typeof(Creature), typeof(ArrowSlot), typeof(Func<Task>), typeof(PlayerChoiceContext), typeof(CardModel) });
-        Patch(harmony, typeof(FoolCardPool), "GenerateAllCards", postfix: nameof(RemoveOptimism));
     }
 
     private static void OldVarSet(CardModel __instance, ref IEnumerable<DynamicVar> __result)
@@ -136,25 +135,6 @@ public static partial class FoolRollbackMod
                     await RetrieveFromDiscard(card, context, PileType.Hand);
                 }
                 break;
-            case ChoChorus:
-                await CreatureCmd.TriggerAnim(creature, "PowerUp", owner.Character.PowerUpAnimDelay);
-                await MelodyCmd.PlayMelodyVfx(creature, CardTag.Cho);
-                await CreatureCmd.GainBlock(creature, card.DynamicVars.Block, play);
-                var candidates = PileType.Hand.GetPile(owner).Cards
-                    .Where(c => c.Tags.Contains(CardTag.Wah) || c.Tags.Contains(CardTag.Ki))
-                    .ToArray();
-                var combat = CombatManager.Instance;
-                foreach (var candidate in candidates)
-                {
-                    if (combat.IsOverOrEnding) break;
-                    if (candidate.Pile?.Type != PileType.Hand) continue;
-                    int finishedBefore = CountCompletedAutoplays(combat, candidate);
-                    await CardCmd.AutoPlay(context, candidate, null);
-                    if (combat.IsOverOrEnding || CountCompletedAutoplays(combat, candidate) == finishedBefore) continue;
-                    await PlayerCmd.GainEnergy(1, owner);
-                    await CardPileCmd.Draw(context, 1, owner);
-                }
-                break;
             case BlossomShot:
                 var target = play.Target ?? throw new InvalidOperationException("Blossom Shot requires an enemy target.");
                 if (target.IsDead) break;
@@ -214,10 +194,6 @@ public static partial class FoolRollbackMod
         if (selected != null) await CardPileCmd.Add(selected, destination, CardPilePosition.Top);
     }
 
-    private static int CountCompletedAutoplays(CombatManager combat, CardModel card) =>
-        combat.History.CardPlaysFinished.Count(entry => entry.CardPlay.Card == card &&
-            entry.CardPlay.IsAutoPlay && entry.CardPlay.PlayIndex == 0);
-
     private static void BlossomHoverTips(BlossomShot __instance, ref IEnumerable<IHoverTip> __result)
     {
         var owner = __instance.IsMutable && __instance.Pile?.IsCombatPile == true ? __instance.Owner : null;
@@ -230,13 +206,21 @@ public static partial class FoolRollbackMod
         return false;
     }
 
-    private static void ChargeTune(AbstractModel __instance, IEnumerable<Creature> participants)
+    private static void FinishFoolTurn(AbstractModel __instance, IEnumerable<Creature> participants, ref Task __result)
     {
-        if (__instance is TunePower tune && participants.Contains(tune.Owner) && tune.Owner.Player is { } player && MelodyCmd.PlayedKiThisTurn(player))
+        if (__instance is TunePower tune && participants.Contains(tune.Owner) &&
+            tune.Owner.Player is { } player && MelodyCmd.HasKiMelody(player))
         {
-
             TuneCharges.GetOrCreateValue(tune).Count += tune.Amount;
         }
+        if (__instance is KiVersePower verse && participants.Contains(verse.Owner))
+            __result = ExpireKiVerse(__result, verse);
+    }
+
+    private static async Task ExpireKiVerse(Task turnEnd, KiVersePower verse)
+    {
+        await turnEnd;
+        await PowerCmd.Remove(verse);
     }
 
     private static void TuneCost(AbstractModel __instance, CardModel card, ref decimal modifiedCost, ref bool __result)
@@ -305,8 +289,5 @@ public static partial class FoolRollbackMod
         if (shoot != null) await shoot();
         if (quietus.Owner.Powers.Contains(quietus)) await PowerCmd.Remove(quietus);
     }
-
-    private static void RemoveOptimism(ref CardModel[] __result) =>
-        __result = __result.Where(card => card is not Optimism).ToArray();
 
 }

@@ -40,6 +40,7 @@ public static class DiyOptions
     internal static void Patch(Harmony harmony)
     {
         EnabledAtStartup = ReadSetting();
+        ModHelper.AddModelToPool(typeof(FoolCardPool), typeof(RollbackRapidShot));
         foreach (var type in RewardCardTypes(EnabledAtStartup))
             ModHelper.AddModelToPool(typeof(FoolCardPool), type);
         harmony.Patch(AccessTools.DeclaredMethod(typeof(NMainMenu), "_Ready"),

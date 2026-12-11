@@ -1,20 +1,20 @@
 # FoolRollback · 愚者平衡回退与微调
 
-《杀戮尖塔 2》愚者玩法模组，适用于公开测试版 **v0.114.0**。恢复部分 v0.113.1 的玩法，并对以下卡牌进行自定义调整。
+《杀戮尖塔 2》愚者玩法模组，适用于公开测试版 **v0.115.0**。恢复部分 v0.113.1 的玩法，并对以下卡牌进行自定义调整。
 
 | 卡牌 | 效果 |
 | --- | --- |
 | 召回 | 0 费、保留。使己方箭矢松脱后，从弃牌堆选一张回手。升级移除消耗。 |
 | 叽 唱诵 | 0 费。 |
 | 终曲 | 基础 4 费，沿用旋律减费。 |
-| 啾 副歌 | 3／2 费，消耗。每张由它实际打出的「哇」或「叽」牌奖励 1 点能量并抽 1 张牌。 |
-| 绽放射击 | 2 费发射牌，11／14 伤害，原本给予的等量拉伸改为等量格挡。 |
+| 速射 | 1 费发射牌，每段 3 点伤害，命中 3／4 次。与官方「双重射击」同时进入常规牌池。 |
+| 绽放射击 | 2 费发射牌，14／18 伤害，原本给予的等量拉伸改为等量格挡。 |
 | 寂灭 | 本回合下一次射击造成三倍伤害并摧毁箭矢，消耗。升级新增保留。 |
 | 沉重射击 | 2 费、保留，伤害 16／20，瞄准倍率三倍／四倍。 |
 | 万事无忧 | 1 费技能，获得 5 点格挡。本场战斗每由自己生成一张悲伤，再加 3 点。升级去掉消耗。 |
 | 重复射击 | 每次命中 13／18 伤害。 |
 
-补齐哀伤打击的简中说明，修正和声之盾卡面多余的右括号。和声之盾、花样射击、箭袋、怒放、全力射击、磨砺、喜悦之拳与锯齿箭矢沿用 v0.114.0。
+补齐哀伤打击的简中说明。和声之盾、啾 副歌沿用新版效果与原版说明，乐观与双重射击进入愚者常规牌池。摇篮曲保留 0 费、20 点格挡和升级获得固有的调整。
 
 ## 可选 DIY 卡牌
 
@@ -36,11 +36,11 @@ Mods 配置页由 RitsuLib 提供。没有加载 RitsuLib 时，可在**设置 �
 
 ## 从源码构建
 
-需 .NET 9 SDK 和 v0.114.0 游戏安装。将 GameDataDir 指向包含 sts2.dll、0Harmony.dll 和 GodotSharp.dll 的游戏数据目录。
+需 .NET 9 SDK 和 v0.115.0 游戏安装。将 GameDataDir 指向包含 sts2.dll、0Harmony.dll 和 GodotSharp.dll 的游戏数据目录。
 
     dotnet build -c Release -p:GameDataDir="你的游戏数据目录"
 
-将编译出的 FoolRollback.dll 与 FoolRollback.json 放在同一个模组文件夹中。v1.3.3 已通过 v0.114.0 下的离线校验，覆盖卡牌数值、升级、资源和 RitsuLib 设置接入。游戏内战斗、联机和后续游戏版本的兼容性尚未验证。
+将编译出的 FoolRollback.dll 与 FoolRollback.json 放在同一个模组文件夹中。v1.3.4 已通过 v0.115.0 下的离线校验，覆盖卡牌数值、升级、资源和 RitsuLib 设置接入。游戏内战斗、联机和后续游戏版本的兼容性尚未验证。
 
-Selective Fool rollback plus custom balance changes for **Slay the Spire 2 v0.114.0 public beta**. Card descriptions are available in Simplified Chinese and English.
+Selective Fool rollback plus custom balance changes for **Slay the Spire 2 v0.115.0 public beta**. Card descriptions are available in Simplified Chinese and English.
 
