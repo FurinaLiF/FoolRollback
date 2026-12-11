@@ -49,6 +49,10 @@ public static partial class FoolRollbackMod
 
     public static string? GetLegacyText(string table, string key, string locale)
     {
+        if (table == "main_menu_ui" && key == DiyMismatchBody)
+            return locale == "zhs"
+                ? "联机双方的「是否启用部分 DIY 卡牌」设置不一致。请双方统一开关并重启游戏，再加入房间。{otherMods}"
+                : "The players have different optional DIY card settings. Match the toggle on both sides, restart the game, then join again.{otherMods}";
         if (table == "cards" && DiyCardText.Get(key, locale) is { } diyCardText) return diyCardText;
         if (table == "powers" && DiyPowerText.Get(key, locale) is { } diyPowerText) return diyPowerText;
         var entries = table == "cards" ? CardText : table == "powers" ? PowerText : null;

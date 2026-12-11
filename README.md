@@ -18,7 +18,7 @@
 
 ## 可选 DIY 卡牌
 
-在游戏主菜单打开**模组配置 → 愚者平衡回退 → 扩展内容**，开启「是否启用部分 DIY 卡牌」，重启后即可将 14 张 DIY 主卡加入愚者牌池。开关默认关闭。衍生牌「胡乱射击」由「哇 拉弓」生成。
+在游戏主菜单打开**模组配置 → 愚者平衡回退 → 扩展内容**，开启「是否启用部分 DIY 卡牌」，重启后即可将 14 张 DIY 主卡加入愚者牌池。开关默认关闭。联机入房时，游戏会比较双方重启后实际生效的 DIY 开关。所有玩家的开关必须一致。衍生牌「胡乱射击」由「哇 拉弓」生成。
 
 Mods 配置页由 RitsuLib 提供。没有加载 RitsuLib 时，可在**设置 → 常规**使用同一开关。[RitsuLib 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295)
 
@@ -40,7 +40,7 @@ Mods 配置页由 RitsuLib 提供。没有加载 RitsuLib 时，可在**设置 �
 
     dotnet build -c Release -p:GameDataDir="你的游戏数据目录"
 
-将编译出的 FoolRollback.dll 与 FoolRollback.json 放在同一个模组文件夹中。v1.3.4 已通过 v0.115.0 下的离线校验，覆盖卡牌数值、升级、资源和 RitsuLib 设置接入。游戏内战斗、联机和后续游戏版本的兼容性尚未验证。
+将编译出的 FoolRollback.dll 与 FoolRollback.json 放在同一个模组文件夹中。v1.3.5 已通过 v0.115.0 下的离线校验，覆盖卡牌数值、升级、资源和 RitsuLib 设置接入。游戏内战斗、联机和后续游戏版本的兼容性尚未验证。
 
 Selective Fool rollback plus custom balance changes for **Slay the Spire 2 v0.115.0 public beta**. Card descriptions are available in Simplified Chinese and English.
 

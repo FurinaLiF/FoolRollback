@@ -44,6 +44,7 @@ public static partial class FoolRollbackMod {
         PatchCombat(harmony);
         PatchLocalization(harmony);
         DiyOptions.Patch(harmony);
+        PatchMultiplayer(harmony);
         DiyArt.Patch(harmony);
         DiyMechanics.Patch(harmony);
         DiyVibratingStringPower.Patch(harmony);

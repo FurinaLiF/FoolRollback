@@ -9,6 +9,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Extensions;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
@@ -65,12 +66,34 @@ public sealed class DiyBadJoke : DiyFoolCard
             source.AddInternal(sadness, sourceIndex, silent: samePile);
         }
 
-        var room = NCombatRoom.Instance;
         if (samePile)
-        {
             hand.InvokeContentsChanged();
+
+        // Local animation can finish, stop, or be absent without affecting the replicated pile-change hooks.
+        var presentation = TaskHelper.RunSafely(PresentSwap(player, sadness, hand, source));
+
+        if (!samePile)
+        {
+            await Hook.AfterCardChangedPiles(player.RunState, CombatState, sadness, PileType.Hand, null);
+            await Hook.AfterCardChangedPiles(player.RunState, CombatState, this, source.Type, null);
         }
-        else if (room != null)
+        // Finish presentation before the next turn-start hook can animate the same cards.
+        try
+        {
+            await presentation;
+        }
+        catch (Exception)
+        {
+            // RunSafely has already logged animation errors. They must not abort the turn.
+        }
+    }
+
+    private async Task PresentSwap(Player player, Sadness sadness, CardPile hand, CardPile source)
+    {
+        if (!LocalContext.IsMe(player) || NCombatRoom.Instance is not { } room)
+            return;
+
+        if (source != hand)
         {
             var (tween, _) = CardPileCmd.GetTweenForCardsChangingPiles(new[]
             {
@@ -85,7 +108,7 @@ public sealed class DiyBadJoke : DiyFoolCard
             }
         }
 
-        if (room?.Ui.Hand is { } handUi && LocalContext.IsMe(player))
+        if (room.Ui.Hand is { } handUi)
         {
             // The native transfer animation appends hand visuals. Restore the model's swap order.
             int index = 0;
@@ -97,10 +120,5 @@ public sealed class DiyBadJoke : DiyFoolCard
             handUi.ForceRefreshCardIndices();
         }
 
-        if (!samePile)
-        {
-            await Hook.AfterCardChangedPiles(player.RunState, CombatState, sadness, PileType.Hand, null);
-            await Hook.AfterCardChangedPiles(player.RunState, CombatState, this, source.Type, null);
-        }
     }
 }
